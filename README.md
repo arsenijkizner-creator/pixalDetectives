@@ -1,2 +1,2 @@
 # arsenijkizner.github.io
-Compliant mechanisms
+Pixel Detectives
