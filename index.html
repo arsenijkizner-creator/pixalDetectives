@@ -175,7 +175,60 @@
   <p>Both pictures have the same 128 by 80 pixels. The tube doesn’t add any detail. It only hides the corners.</p>
 </section>
 
+<section id="lab">
+  <h2>Now build the perfect fake</h2>
+  <p>You know all the clues. Switch sides and use them: change your own screen until it passes for the window.</p>
+
+  <div class="panel">
+    <div class="pair">
+      <figure>
+        <canvas id="labWindow" width="640" height="400" role="img" aria-label="The garden through the window"></canvas>
+        <figcaption>Window</figcaption>
+      </figure>
+      <figure>
+        <canvas id="labScreen" width="640" height="400" role="img" aria-label="The garden on the screen you are building"></canvas>
+        <figcaption>Your screen</figcaption>
+      </figure>
+    </div>
+
+    <label for="labHead">Move your head to compare</label>
+    <input id="labHead" type="range" min="-1" max="1" step="0.01" value="0">
+
+    <div class="split">
+      <div>
+        <label for="labSharp">Pixels per degree</label>
+        <input id="labSharp" type="range" min="4" max="64" step="1" value="8">
+        <label for="labRate">Pictures per second</label>
+        <input id="labRate" type="range" min="0" max="5" step="1" value="0">
+        <label for="labLight">Brightness</label>
+        <input id="labLight" type="range" min="0" max="3" step="1" value="0">
+        <label for="labColour">Colours</label>
+        <input id="labColour" type="range" min="0" max="3" step="1" value="0">
+        <label class="tick"><input id="labFollow" type="checkbox"> The screen watches my head and shifts the picture</label>
+      </div>
+      <div>
+        <h3>What gives it away</h3>
+        <ul id="labReport" class="report"></ul>
+      </div>
+    </div>
+    <output id="labVerdict"></output>
+    <p id="labText"></p>
+  </div>
+  <p class="note">The missing light and colour are only hinted at here, because your own screen can’t show what it can’t show. The 1000 pictures per second are an estimate for fast motion, not a hard limit.</p>
+</section>
+
+<section id="verdict">
+  <h2>So, can a screen pass for a window?</h2>
+  <p><b>Not yet.</b> Sharpness is solved: many phones already have more pixels than your eyes can use. Motion is getting close. Sunshine and the deepest colours are still a long way off.</p>
+  <p>Depth is the hardest. A screen can follow your head, but then the picture is only right for one person. And your eyes would still know that the flowers and the sky sit on the same piece of glass. Researchers build displays that send light the way a real scene does, but none of them can replace your window today.</p>
+  <p>Next time you see a very good screen, don’t look at how sharp it is. Take a step to the side.</p>
+</section>
+
 </main>
+
+<footer>
+  <p>Want to take this page apart? The <a href="https://github.com/arsenijkizner-creator/pixalDetectives">code is on GitHub</a>, with comments all the way through.</p>
+</footer>
 
 <!-- Plain scripts instead of modules, so the page also opens with a double click. -->
 <script src="js/helpers.js"></script>
@@ -187,5 +240,6 @@
 <script src="js/clues/motion.js"></script>
 <script src="js/clues/depth.js"></script>
 <script src="js/clues/tube.js"></script>
+<script src="js/lab.js"></script>
 </body>
 </html>
