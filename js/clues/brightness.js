@@ -35,7 +35,8 @@
     const zeros = Number(slider.value);
     const nits = 10 ** zeros;
     // Two digits are plenty. The scale is far too rough for more.
-    byId('nitsNumber').textContent = Number(nits.toPrecision(2)).toLocaleString('en') + ' nits';
+    const shown = Number(nits.toPrecision(2)).toLocaleString('en');
+    byId('nitsNumber').textContent = shown + (shown === '1' ? ' nit' : ' nits');
     byId('nitsText').textContent = describe(zeros);
 
     const c = canvas.getContext('2d');
