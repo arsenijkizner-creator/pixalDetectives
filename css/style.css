@@ -113,3 +113,12 @@ output { display: block; font-size: 1.5rem; font-weight: 700; margin-top: 16px; 
 
 .answer { min-height: 1.6em; }
 .note { color: var(--soft-ink); font-size: 1rem; }
+
+/* Picture on one side, controls on the other. Stacks on phones. */
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 28px;
+  align-items: start;
+}
+#colourMap { cursor: crosshair; }

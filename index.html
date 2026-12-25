@@ -81,6 +81,34 @@
   <p class="note">We assume that the glass sends back 5 percent of the light, spread evenly. Real screens differ, and tilting them helps a lot. Never look straight at the sun.</p>
 </section>
 
+<section id="colour">
+  <h2>Clue 3: the colours that won’t show</h2>
+  <p>A screen has only three kinds of light: red, green and blue. It mixes every other colour from those. That works very well, but not for everything.</p>
+  <p>The curved shape below is a map of all the colours people can see. A screen can only reach the ones inside its triangle.</p>
+
+  <div class="panel split">
+    <div>
+      <canvas id="colourMap" width="560" height="600" role="img" aria-label="Map of visible colours with the triangle of the chosen screen and a marker"></canvas>
+    </div>
+    <div>
+      <div class="choices" id="triangles">
+        <button type="button" data-gamut="srgb" aria-pressed="true">Ordinary screen</button>
+        <button type="button" data-gamut="p3" aria-pressed="false">Newer phone</button>
+        <button type="button" data-gamut="rec2020" aria-pressed="false">Future goal</button>
+      </div>
+      <p id="gamutText"></p>
+      <p>Tap the map, or pick a suspect:</p>
+      <div class="choices" id="suspects">
+        <button type="button" data-xy="0.51,0.44">Egg yolk</button>
+        <button type="button" data-xy="0.66,0.33">Very red rose</button>
+        <button type="button" data-xy="0.17,0.78">Green laser</button>
+      </div>
+      <output id="colourAnswer"></output>
+    </div>
+  </div>
+  <p class="note">This is the CIE 1931 colour map. It gives greens a lot of room, so a triangle that covers half of the map doesn’t show half of all the colours you would notice. Your own screen can’t show the colours outside its triangle either, so the map is painted with the closest ones it has. The three suspects are typical values, not exact measurements.</p>
+</section>
+
 </main>
 
 <!-- Plain scripts instead of modules, so the page also opens with a double click. -->
@@ -89,5 +117,6 @@
 <script src="js/hero.js"></script>
 <script src="js/clues/sharpness.js"></script>
 <script src="js/clues/brightness.js"></script>
+<script src="js/clues/colour.js"></script>
 </body>
 </html>
