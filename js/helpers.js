@@ -1,0 +1,46 @@
+// Small things that every demo needs.
+
+function byId(id) {
+  return document.getElementById(id);
+}
+
+// In a group of buttons, mark one as the chosen one.
+function choose(buttons, chosen) {
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === chosen));
+}
+
+function clamp(value, low, high) {
+  return Math.min(high, Math.max(low, value));
+}
+
+// ---- The garden clock ----
+// All gardens share one clock, so the dog is at the same place everywhere.
+// People who ask their system for less motion start with the clock stopped.
+
+const clock = {
+  time: 2.6,       // seconds. Starts with the dog already in the picture.
+  running: !matchMedia('(prefers-reduced-motion: reduce)').matches
+};
+
+const pictures = [];   // every animated canvas on the page
+
+// Call draw(time) for this canvas on each frame, but only while it is on screen.
+function animate(canvas, draw) {
+  const picture = { draw, visible: false };
+  pictures.push(picture);
+  new IntersectionObserver(entries => {
+    picture.visible = entries[entries.length - 1].isIntersecting;
+  }).observe(canvas);
+}
+
+let lastFrame = null;
+function frame(now) {
+  if (lastFrame !== null && clock.running) {
+    // After a tab was in the background the gap can be huge. Don't jump.
+    clock.time += Math.min(now - lastFrame, 100) / 1000;
+  }
+  lastFrame = now;
+  pictures.forEach(p => { if (p.visible) p.draw(clock.time); });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);

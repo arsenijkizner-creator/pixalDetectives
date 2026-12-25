@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Detectives: can a screen pass for a window?</title>
+<meta name="description" content="An interactive page for curious kids. Follow five clues to find out what still gives a screen away when it pretends to be a window.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Pixel Detectives</h1>
+  <p class="lead">Two gardens. One is seen through a real window. The other is only a screen. Which one is the fake?</p>
+
+  <div class="pair" id="lineup">
+    <figure>
+      <canvas id="heroA" width="640" height="400" role="img" aria-label="Garden A: a dog walks past a tree. The picture is smooth and sharp."></canvas>
+      <button type="button" data-pick="A">A is the fake</button>
+    </figure>
+    <figure>
+      <canvas id="heroB" width="640" height="400" role="img" aria-label="Garden B: the same dog and tree, made of large squares, moving in jumps."></canvas>
+      <button type="button" data-pick="B">B is the fake</button>
+    </figure>
+  </div>
+  <p id="heroAnswer" class="answer" aria-live="polite"></p>
+</header>
+
+</main>
+
+<!-- Plain scripts instead of modules, so the page also opens with a double click. -->
+<script src="js/helpers.js"></script>
+<script src="js/garden.js"></script>
+<script src="js/hero.js"></script>
+</body>
+</html>
