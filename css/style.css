@@ -43,10 +43,10 @@ main {
 /* Text gets a narrower column than the pictures, so lines stay short. */
 p, h2, h3, ul { max-width: 640px; }
 
-h1, h2, output {
-  font-family: 'Pixelify Sans', 'Courier New', monospace;
-  line-height: 1.1;
-}
+/* The pixel font is for the big title only. At smaller sizes its 5 looks like
+   an 8 and its C like an O, which is no good on a page full of numbers. */
+h1 { font-family: 'Pixelify Sans', 'Courier New', monospace; }
+h1, h2, output { line-height: 1.15; }
 
 h1 { font-size: clamp(2.6rem, 9vw, 5.2rem); margin: 0; }
 h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 12px; text-wrap: balance; }
@@ -109,7 +109,7 @@ input:focus-visible, a:focus-visible { outline: 3px solid var(--tomato); outline
 label { display: block; font-weight: 700; margin-top: 18px; }
 input[type="range"] { display: block; width: 100%; height: 36px; margin: 0; accent-color: var(--tomato); }
 
-output { display: block; font-size: 1.6rem; margin-top: 16px; }
+output { display: block; font-size: 1.5rem; font-weight: 700; margin-top: 16px; }
 
 .answer { min-height: 1.6em; }
 .note { color: var(--soft-ink); font-size: 1rem; }
