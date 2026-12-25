@@ -34,6 +34,12 @@
   <input id="pixels" type="range" min="10" max="400" value="40" aria-label="Number of pixels">
   <p id="pixelsText"></p>
 
+  <h2>Clue 2: sunshine</h2>
+  <p>Sunlight bounces off the glass of a screen and covers up the picture. Turn up the sun.</p>
+  <canvas id="sunGarden" width="400" height="250"></canvas>
+  <input id="sun" type="range" min="0" max="90" value="30" aria-label="Sunshine">
+  <p id="sunText"></p>
+
   <!-- The next demo goes here -->
 
   <script>
@@ -96,6 +102,29 @@
 
     pixels.oninput = showPixels;   // runs every time the slider moves
     showPixels();                  // and once at the start
+
+    // ----- Clue 2: sunshine -----
+    let sunGarden = document.getElementById('sunGarden');
+    let sun = document.getElementById('sun');
+
+    function showSun() {
+      drawGarden(sunGarden);
+
+      // Paint see-through white on top. 0 = invisible, 1 = completely white.
+      let c = sunGarden.getContext('2d');
+      c.globalAlpha = sun.value / 100;
+      c.fillStyle = 'white';
+      c.fillRect(0, 0, 400, 250);
+      c.globalAlpha = 1;   // back to normal for the next drawing
+
+      let text = 'Easy to see';
+      if (sun.value > 40) text = 'Getting hard to see';
+      if (sun.value > 75) text = 'Where did the garden go?';
+      document.getElementById('sunText').textContent = text;
+    }
+
+    sun.oninput = showSun;
+    showSun();
 
     // The next code goes here
   </script>
