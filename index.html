@@ -15,12 +15,62 @@
       color: #17332c;
       font: 18px/1.6 Verdana, sans-serif;
     }
+    canvas { width: 100%; }
+    input { width: 100%; }
   </style>
 </head>
 <body>
   <h1>Pixel Detectives</h1>
   <p>Can a screen pass for a real window?</p>
 
-  <!-- The first demo goes here -->
+  <h2>The garden</h2>
+  <p>This is what you see through a window.</p>
+  <canvas id="garden" width="400" height="250"></canvas>
+
+  <!-- The next demo goes here -->
+
+  <script>
+    // Draws the garden into a canvas.
+    // Things that come later are painted on top of the earlier ones.
+    function drawGarden(canvas) {
+      let c = canvas.getContext('2d');
+
+      // sky
+      c.fillStyle = 'skyblue';
+      c.fillRect(0, 0, 400, 250);
+
+      // sun
+      circle(c, 'gold', 330, 45, 22);
+
+      // grass
+      c.fillStyle = 'mediumseagreen';
+      c.fillRect(0, 160, 400, 90);
+
+      // tree
+      c.fillStyle = 'saddlebrown';
+      c.fillRect(70, 110, 16, 70);
+      circle(c, 'darkgreen', 78, 90, 38);
+
+      // flowers
+      for (let x = 30; x < 400; x = x + 85) {
+        c.fillStyle = 'darkgreen';
+        c.fillRect(x - 2, 215, 4, 35);
+        circle(c, 'hotpink', x, 212, 10);
+        circle(c, 'gold', x, 212, 4);
+      }
+    }
+
+    // Canvas has no simple command for circles, so here is our own.
+    function circle(c, color, x, y, size) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.arc(x, y, size, 0, Math.PI * 2);   // Math.PI * 2 = once all the way round
+      c.fill();
+    }
+
+    drawGarden(document.getElementById('garden'));
+
+    // The next code goes here
+  </script>
 </body>
 </html>
