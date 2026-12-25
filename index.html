@@ -52,6 +52,35 @@
   <p class="note">60 pixels per degree is the usual number for good eyesight. A <a href="https://www.nature.com/articles/s41467-025-64679-2">study from 2025</a> measured about 94 for fine black and white detail.</p>
 </section>
 
+<section id="brightness">
+  <h2>Clue 2: the missing sunshine</h2>
+  <p>A window lets in real daylight. A screen has to make all its light by itself. We measure how brightly a surface glows in <b>nits</b>.</p>
+
+  <div class="panel">
+    <h3>Climb the light ladder</h3>
+    <p>Every step up is ten times brighter than the one below.</p>
+    <canvas id="ladder" width="800" height="240" role="img" aria-label="A ladder of brightness from moonlight to the sun"></canvas>
+    <label for="nits">How bright?</label>
+    <input id="nits" type="range" min="-2" max="9.2" step="0.1" value="2">
+    <output id="nitsNumber" for="nits"></output>
+    <p id="nitsText"></p>
+  </div>
+
+  <p>Now take a screen outside. Sunlight bounces off the glass and mixes with the picture. The dark parts suffer first: black can never be darker than the light that bounces off it.</p>
+
+  <div class="panel">
+    <h3>Can you save the picture?</h3>
+    <canvas id="glare" width="800" height="500" role="img" aria-label="The garden on a phone screen, washed out by reflected light"></canvas>
+    <label for="daylight">Light around you</label>
+    <input id="daylight" type="range" min="1" max="5" step="0.05" value="4.5">
+    <label for="power">Screen brightness</label>
+    <input id="power" type="range" min="100" max="3000" step="50" value="400">
+    <output id="glareNumber" for="daylight power"></output>
+    <p id="glareText"></p>
+  </div>
+  <p class="note">We assume that the glass sends back 5 percent of the light, spread evenly. Real screens differ, and tilting them helps a lot. Never look straight at the sun.</p>
+</section>
+
 </main>
 
 <!-- Plain scripts instead of modules, so the page also opens with a double click. -->
@@ -59,5 +88,6 @@
 <script src="js/garden.js"></script>
 <script src="js/hero.js"></script>
 <script src="js/clues/sharpness.js"></script>
+<script src="js/clues/brightness.js"></script>
 </body>
 </html>
