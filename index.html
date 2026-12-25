@@ -154,6 +154,27 @@
   <p><b>Try it for real.</b> Hold a finger in front of your face and look at something far behind it. The finger goes blurry. Now try the same with a finger in a photo.</p>
 </section>
 
+<section id="tube">
+  <h2>A side case: were old TVs better?</h2>
+  <p>Some people swear that old games looked nicer on old TVs. They have a point. Those TVs had a glass tube that painted the picture with a glowing beam, and the beam was a bit soft. Artists drew their games with that softness in mind.</p>
+
+  <div class="panel">
+    <div class="pair">
+      <figure>
+        <canvas id="flatPanel" width="640" height="400" role="img" aria-label="A small picture on a modern screen, with hard square edges"></canvas>
+        <figcaption>Modern screen</figcaption>
+      </figure>
+      <figure>
+        <canvas id="tubeTv" width="640" height="400" role="img" aria-label="The same small picture on a tube TV, softer and with fine dark lines"></canvas>
+        <figcaption>Old tube TV</figcaption>
+      </figure>
+    </div>
+    <label for="beam">How soft is the beam?</label>
+    <input id="beam" type="range" min="0" max="2" step="0.1" value="1">
+  </div>
+  <p>Both pictures have the same 128 by 80 pixels. The tube doesn’t add any detail. It only hides the corners.</p>
+</section>
+
 </main>
 
 <!-- Plain scripts instead of modules, so the page also opens with a double click. -->
@@ -165,5 +186,6 @@
 <script src="js/clues/colour.js"></script>
 <script src="js/clues/motion.js"></script>
 <script src="js/clues/depth.js"></script>
+<script src="js/clues/tube.js"></script>
 </body>
 </html>
