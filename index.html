@@ -17,6 +17,7 @@
     }
     canvas { width: 100%; }
     input { width: 100%; }
+    button { font: inherit; padding: 10px 16px; }
     #pixelGarden { image-rendering: pixelated; }   /* keep the squares sharp */
   </style>
 </head>
@@ -48,7 +49,9 @@
   <p><b>Screen</b></p>
   <canvas id="screenGarden" width="400" height="250"></canvas>
 
-  <!-- The next demo goes here -->
+  <h2>So, can a screen pass for a window?</h2>
+  <button id="showAnswer">Show the answer</button>
+  <p id="answer" hidden>Not yet! Squares are easy to hide with enough pixels. But sunshine is hard to beat, and a normal screen stays flat when you move your head.</p>
 
   <script>
     // Draws the garden into a canvas.
@@ -150,7 +153,10 @@
     // The screen is drawn only once. It doesn't care where your head is.
     drawGarden(document.getElementById('screenGarden'));
 
-    // The next code goes here
+    // ----- The answer -----
+    document.getElementById('showAnswer').onclick = function () {
+      document.getElementById('answer').hidden = false;
+    };
   </script>
 </body>
 </html>
