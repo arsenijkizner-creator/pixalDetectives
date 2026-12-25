@@ -17,6 +17,7 @@
     }
     canvas { width: 100%; }
     input { width: 100%; }
+    #pixelGarden { image-rendering: pixelated; }   /* keep the squares sharp */
   </style>
 </head>
 <body>
@@ -26,6 +27,12 @@
   <h2>The garden</h2>
   <p>This is what you see through a window.</p>
   <canvas id="garden" width="400" height="250"></canvas>
+
+  <h2>Clue 1: squares</h2>
+  <p>A screen is made of tiny squares called pixels. Use more pixels until you can't see them any more.</p>
+  <canvas id="pixelGarden" width="40" height="25"></canvas>
+  <input id="pixels" type="range" min="10" max="400" value="40" aria-label="Number of pixels">
+  <p id="pixelsText"></p>
 
   <!-- The next demo goes here -->
 
@@ -69,6 +76,26 @@
     }
 
     drawGarden(document.getElementById('garden'));
+
+    // ----- Clue 1: squares -----
+    let pixelGarden = document.getElementById('pixelGarden');
+    let pixels = document.getElementById('pixels');
+
+    function showPixels() {
+      // A small canvas has few pixels. The CSS makes it big again.
+      pixelGarden.width = pixels.value;
+      pixelGarden.height = pixels.value * 250 / 400;
+
+      // Shrink the drawing so that it fits into the small canvas.
+      let size = pixels.value / 400;
+      pixelGarden.getContext('2d').scale(size, size);
+      drawGarden(pixelGarden);
+
+      document.getElementById('pixelsText').textContent = pixels.value + ' pixels from left to right';
+    }
+
+    pixels.oninput = showPixels;   // runs every time the slider moves
+    showPixels();                  // and once at the start
 
     // The next code goes here
   </script>
