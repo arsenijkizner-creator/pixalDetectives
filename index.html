@@ -40,12 +40,21 @@
   <input id="sun" type="range" min="0" max="90" value="30" aria-label="Sunshine">
   <p id="sunText"></p>
 
+  <h2>Clue 3: move your head</h2>
+  <p>Behind a window, the flowers move more than the tree. On a screen, everything stays flat.</p>
+  <p><b>Window</b></p>
+  <canvas id="windowGarden" width="400" height="250"></canvas>
+  <input id="head" type="range" min="-30" max="30" value="0" aria-label="Move your head">
+  <p><b>Screen</b></p>
+  <canvas id="screenGarden" width="400" height="250"></canvas>
+
   <!-- The next demo goes here -->
 
   <script>
     // Draws the garden into a canvas.
     // Things that come later are painted on top of the earlier ones.
-    function drawGarden(canvas) {
+    // move = how far your head moved. Near things shift a lot, far things don't.
+    function drawGarden(canvas, move = 0) {
       let c = canvas.getContext('2d');
 
       // sky
@@ -61,11 +70,12 @@
 
       // tree
       c.fillStyle = 'saddlebrown';
-      c.fillRect(70, 110, 16, 70);
-      circle(c, 'darkgreen', 78, 90, 38);
+      c.fillRect(70 - move * 0.3, 110, 16, 70);
+      circle(c, 'darkgreen', 78 - move * 0.3, 90, 38);
 
       // flowers
-      for (let x = 30; x < 400; x = x + 85) {
+      for (let i = 0; i < 5; i = i + 1) {
+        let x = 30 + i * 85 - move;
         c.fillStyle = 'darkgreen';
         c.fillRect(x - 2, 215, 4, 35);
         circle(c, 'hotpink', x, 212, 10);
@@ -125,6 +135,20 @@
 
     sun.oninput = showSun;
     showSun();
+
+    // ----- Clue 3: move your head -----
+    let head = document.getElementById('head');
+
+    function showHead() {
+      // Number() is needed because a slider gives us text.
+      drawGarden(document.getElementById('windowGarden'), Number(head.value));
+    }
+
+    head.oninput = showHead;
+    showHead();
+
+    // The screen is drawn only once. It doesn't care where your head is.
+    drawGarden(document.getElementById('screenGarden'));
 
     // The next code goes here
   </script>
