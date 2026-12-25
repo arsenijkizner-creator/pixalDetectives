@@ -128,3 +128,36 @@ function drawBlocky(canvas, columns, t, head = 0) {
 function holdFrame(t, fps) {
   return Math.floor(t * fps) / fps;
 }
+
+// Draw the garden as an eye sees it that is focused on one depth.
+// The further a layer is from that depth, the softer it gets.
+//
+// Canvas has a blur filter, but Safari has long gone without it. Shrinking a layer
+// and stretching it again looks close enough and works everywhere.
+const layerCanvas = document.createElement('canvas');
+const smallCanvas = document.createElement('canvas');
+function drawFocused(canvas, t, head, focus) {
+  const w = canvas.width, h = canvas.height;
+  const c = canvas.getContext('2d');
+  LAYERS.forEach(layer => {
+    layerCanvas.width = w;             // setting the size also wipes the canvas
+    layerCanvas.height = h;
+    const l = layerCanvas.getContext('2d');
+    l.scale(w / GARDEN_W, h / GARDEN_H);
+    l.translate(-head * layer.depth * 90, 0);
+    layer.draw(l, t);
+
+    const shrink = 1 + Math.abs(layer.depth - focus) * 9;
+    if (shrink < 1.5) {
+      c.drawImage(layerCanvas, 0, 0);
+      return;
+    }
+    smallCanvas.width = Math.round(w / shrink);
+    smallCanvas.height = Math.round(h / shrink);
+    const s = smallCanvas.getContext('2d');
+    s.imageSmoothingQuality = 'high';
+    s.drawImage(layerCanvas, 0, 0, smallCanvas.width, smallCanvas.height);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(smallCanvas, 0, 0, w, h);
+  });
+}

@@ -125,6 +125,35 @@
   <p class="note">This is a calculated picture of what your eye sees, not a real test of your screen. It assumes that each picture stays lit until the next one. Some screens go dark in between, which makes the smear shorter.</p>
 </section>
 
+<section id="depth">
+  <h2>Clue 5: the flat garden</h2>
+  <p>This is the clue almost every screen forgets. Move your head in front of a window: the flowers slide past quickly and the hills hardly move. On a screen, everything stays where it is.</p>
+
+  <div class="panel">
+    <div class="pair">
+      <figure>
+        <canvas id="depthWindow" width="640" height="400" role="img" aria-label="Window: near things shift when you move, and only one distance is in focus"></canvas>
+        <figcaption>Window</figcaption>
+      </figure>
+      <figure>
+        <canvas id="depthScreen" width="640" height="400" role="img" aria-label="Screen: the picture stays the same wherever you stand or look"></canvas>
+        <figcaption>Screen</figcaption>
+      </figure>
+    </div>
+    <label for="head">Move your head left and right</label>
+    <input id="head" type="range" min="-1" max="1" step="0.01" value="0">
+    <p><b>Where do you look?</b></p>
+    <div class="choices" id="looks">
+      <button type="button" data-look="1" aria-pressed="false">At the flowers</button>
+      <button type="button" data-look="0.7" aria-pressed="true">At the dog</button>
+      <button type="button" data-look="0" aria-pressed="false">At the sky</button>
+    </div>
+    <p id="depthText"></p>
+  </div>
+
+  <p><b>Try it for real.</b> Hold a finger in front of your face and look at something far behind it. The finger goes blurry. Now try the same with a finger in a photo.</p>
+</section>
+
 </main>
 
 <!-- Plain scripts instead of modules, so the page also opens with a double click. -->
@@ -135,5 +164,6 @@
 <script src="js/clues/brightness.js"></script>
 <script src="js/clues/colour.js"></script>
 <script src="js/clues/motion.js"></script>
+<script src="js/clues/depth.js"></script>
 </body>
 </html>
