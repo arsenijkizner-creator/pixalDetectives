@@ -109,6 +109,22 @@
   <p class="note">This is the CIE 1931 colour map. It gives greens a lot of room, so a triangle that covers half of the map doesn’t show half of all the colours you would notice. Your own screen can’t show the colours outside its triangle either, so the map is painted with the closest ones it has. The three suspects are typical values, not exact measurements.</p>
 </section>
 
+<section id="motion">
+  <h2>Clue 4: the smear</h2>
+  <p>A film is a stack of still pictures, shown one after the other. When you follow the dog, your eyes glide along smoothly. But each picture stands still until the next one arrives, so it gets dragged across your eye. You see a smear.</p>
+
+  <div class="panel">
+    <canvas id="smear" width="800" height="300" role="img" aria-label="The dog with the blur your eye would see while following it"></canvas>
+    <label for="refresh">Pictures per second (Hz)</label>
+    <input id="refresh" type="range" min="0" max="6" step="1" value="1">
+    <label for="speed">How fast does the dog run?</label>
+    <input id="speed" type="range" min="200" max="3000" step="100" value="1200">
+    <output id="smearNumber" for="refresh speed"></output>
+    <p id="smearText"></p>
+  </div>
+  <p class="note">This is a calculated picture of what your eye sees, not a real test of your screen. It assumes that each picture stays lit until the next one. Some screens go dark in between, which makes the smear shorter.</p>
+</section>
+
 </main>
 
 <!-- Plain scripts instead of modules, so the page also opens with a double click. -->
@@ -118,5 +134,6 @@
 <script src="js/clues/sharpness.js"></script>
 <script src="js/clues/brightness.js"></script>
 <script src="js/clues/colour.js"></script>
+<script src="js/clues/motion.js"></script>
 </body>
 </html>
