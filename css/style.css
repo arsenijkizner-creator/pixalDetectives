@@ -97,7 +97,7 @@ button {
   cursor: pointer;
 }
 button:hover { background: #ffd968; }
-button[aria-pressed="true"] { background: #17332c; color: #fff; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
 button:disabled { cursor: default; background: #cdd8cf; color: #17332c; }
 
 /* clip-path would cut off an outside outline, so the focus ring sits inside. */
