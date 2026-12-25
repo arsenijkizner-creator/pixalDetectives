@@ -20,7 +20,7 @@
     { name: 'sRGB', missing: 0.55 },
     { name: 'Display P3', missing: 0.3 },
     { name: 'Rec. 2020', missing: 0.12 },
-    { name: 'every colour', missing: 0 }
+    { name: 'Every colour', missing: 0 }
   ];
 
   animate(inWindow, t => drawGarden(inWindow.getContext('2d'), inWindow.width, inWindow.height, t, Number(head.value)));

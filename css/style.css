@@ -136,7 +136,8 @@ output { display: block; font-size: 1.5rem; font-weight: 700; margin-top: 16px; 
 
 .report { list-style: none; margin: 0; padding: 0; }
 .report li { padding: 8px 0 8px 30px; position: relative; }
-/* A square for "caught", a hollow one for "hidden". Shape as well as colour. */
+/* A solid square for "caught". Solved clues are crossed out, so the
+   difference doesn't depend on colour alone. */
 .report li::before {
   content: '';
   position: absolute;
@@ -147,7 +148,7 @@ output { display: block; font-size: 1.5rem; font-weight: 700; margin-top: 16px; 
   border: 3px solid var(--tomato);
   background: var(--tomato);
 }
-.report .hidden-clue { color: var(--soft-ink); }
+.report .hidden-clue { color: var(--soft-ink); text-decoration: line-through; }
 .report .hidden-clue::before { border-color: var(--line); background: none; }
 
 footer { max-width: 960px; margin: 0 auto; padding: 0 20px 48px; color: var(--soft-ink); }
