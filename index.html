@@ -30,11 +30,34 @@
   <p id="heroAnswer" class="answer" aria-live="polite"></p>
 </header>
 
+<section id="sharpness">
+  <h2>Clue 1: the tiny squares</h2>
+  <p>Every screen picture is made of small squares called <b>pixels</b>. Step back and they shrink, until your eyes can’t tell them apart any more.</p>
+  <p>So the number of pixels alone doesn’t say much. What counts is how many of them fit into one small slice of your view. Detectives call that <b>pixels per degree</b>.</p>
+
+  <div class="panel">
+    <div class="choices" id="screens">
+      <button type="button" data-ppi="460" aria-pressed="false">Phone</button>
+      <button type="button" data-ppi="110" aria-pressed="false">Computer monitor</button>
+      <button type="button" data-ppi="40" aria-pressed="true">Big Full HD TV</button>
+    </div>
+    <label for="distance">How far away are you?</label>
+    <input id="distance" type="range" min="10" max="400" step="5" value="50">
+    <canvas id="sharpView" width="800" height="500" role="img" aria-label="The garden, drawn with as many pixels as your eye would get at this distance"></canvas>
+    <output id="sharpNumber" for="distance"></output>
+    <p id="sharpText"></p>
+  </div>
+
+  <p>Stretch out your arm and make a fist. It covers about 10 degrees of your view. The picture above shows how many pixels would fit behind that fist.</p>
+  <p class="note">60 pixels per degree is the usual number for good eyesight. A <a href="https://www.nature.com/articles/s41467-025-64679-2">study from 2025</a> measured about 94 for fine black and white detail.</p>
+</section>
+
 </main>
 
 <!-- Plain scripts instead of modules, so the page also opens with a double click. -->
 <script src="js/helpers.js"></script>
 <script src="js/garden.js"></script>
 <script src="js/hero.js"></script>
+<script src="js/clues/sharpness.js"></script>
 </body>
 </html>
