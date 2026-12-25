@@ -80,6 +80,12 @@ canvas { display: block; width: 100%; height: auto; }
   gap: 20px;
 }
 
+/* Comparing only works side by side, so demos with two pictures never stack. */
+.panel .pair { grid-template-columns: 1fr 1fr; gap: clamp(8px, 2vw, 20px); }
+@media (max-width: 480px) {
+  .panel { padding: 20px 14px; margin-inline: -8px; }
+}
+
 figure { margin: 0; }
 figure button { margin-top: 12px; }
 figcaption { font-weight: 700; margin-top: 8px; }
