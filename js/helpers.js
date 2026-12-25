@@ -44,3 +44,14 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// Any button with data-pause stops or starts every garden at once.
+const pauseButtons = [...document.querySelectorAll('[data-pause]')];
+function showPauseState() {
+  pauseButtons.forEach(b => b.textContent = clock.running ? 'Stop the dog' : 'Let the dog walk');
+}
+pauseButtons.forEach(b => b.onclick = () => {
+  clock.running = !clock.running;
+  showPauseState();
+});
+showPauseState();

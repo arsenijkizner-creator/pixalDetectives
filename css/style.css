@@ -145,3 +145,7 @@ output { display: block; font-size: 1.5rem; font-weight: 700; margin-top: 16px; 
 .report .hidden-clue::before { border-color: var(--line); background: none; }
 
 footer { max-width: 960px; margin: 0 auto; padding: 0 20px 48px; color: var(--soft-ink); }
+
+/* The pause button is a helper, not part of the game, so it stays plain. */
+button.plain { background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 8px; }
+button.plain:hover { text-decoration-thickness: 3px; }
