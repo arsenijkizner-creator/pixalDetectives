@@ -28,9 +28,10 @@ const pictures = [];   // every animated canvas on the page
 function animate(canvas, draw) {
   const picture = { draw, visible: false };
   pictures.push(picture);
+  draw(clock.time);      // once right away, so no picture is ever empty
   new IntersectionObserver(entries => {
     picture.visible = entries[entries.length - 1].isIntersecting;
-  }).observe(canvas);
+  }, { rootMargin: '200px' }).observe(canvas);   // start a bit early
 }
 
 let lastFrame = null;
